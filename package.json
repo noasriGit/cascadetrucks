@@ -13,6 +13,7 @@
     "validate:schema": "tsx scripts/validate-schema.ts"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.17.0",
     "next": "16.2.6",
