@@ -9,7 +9,7 @@ import { initialQuoteState, quoteCoverageCategories, resolveQuoteCoverageCategor
 import { Field, FieldError, Input, Label, Select, Textarea } from "@/components/ui/Field";
 import { buttonClasses } from "@/components/ui/Button";
 
-const quoteErrorFieldOrder = ["name", "phone", "email", "coverage"] as const;
+const quoteErrorFieldOrder = ["name", "phone", "email", "coverage", "city", "vehicles"] as const;
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -80,6 +80,7 @@ export function QuoteForm({
               name="name"
               type="text"
               required
+              defaultValue={state.values.name}
               autoComplete="name"
               aria-invalid={Boolean(state.errors.name)}
               aria-describedby={state.errors.name ? `${uid}-name-error` : undefined}
@@ -96,6 +97,7 @@ export function QuoteForm({
               name="phone"
               type="tel"
               required
+              defaultValue={state.values.phone}
               autoComplete="tel"
               aria-invalid={Boolean(state.errors.phone)}
               aria-describedby={state.errors.phone ? `${uid}-phone-error` : undefined}
@@ -112,6 +114,7 @@ export function QuoteForm({
             id={`${uid}-email`}
             name="email"
             type="email"
+            defaultValue={state.values.email}
             autoComplete="email"
             aria-invalid={Boolean(state.errors.email)}
             aria-describedby={state.errors.email ? `${uid}-email-error` : undefined}
@@ -125,10 +128,12 @@ export function QuoteForm({
               Coverage type
             </Label>
             <Select
+              // Remount when the submitted value changes: React ignores later defaultValue updates on a select.
+              key={state.values.coverage}
               id={`${uid}-coverage`}
               name="coverage"
               required
-              defaultValue={coverageDefault}
+              defaultValue={state.values.coverage ?? coverageDefault}
               aria-invalid={Boolean(state.errors.coverage)}
               aria-describedby={state.errors.coverage ? `${uid}-coverage-error` : undefined}
             >
@@ -145,26 +150,44 @@ export function QuoteForm({
           </Field>
 
           <Field>
-            <Label htmlFor={`${uid}-city`}>City</Label>
+            <Label htmlFor={`${uid}-city`} required>
+              City
+            </Label>
             <Input
               id={`${uid}-city`}
               name="city"
               type="text"
-              defaultValue={defaultCity ?? ""}
+              required
+              defaultValue={state.values.city ?? defaultCity ?? ""}
               placeholder="e.g. Fairfax"
               autoComplete="address-level2"
+              aria-invalid={Boolean(state.errors.city)}
+              aria-describedby={state.errors.city ? `${uid}-city-error` : undefined}
             />
+            <FieldError id={`${uid}-city-error`} message={state.errors.city} />
           </Field>
         </div>
 
         <Field>
-          <Label htmlFor={`${uid}-vehicles`}>Number of vehicles</Label>
-          <Input id={`${uid}-vehicles`} name="vehicles" type="text" inputMode="numeric" />
+          <Label htmlFor={`${uid}-vehicles`} required>
+            Number of vehicles
+          </Label>
+          <Input
+            id={`${uid}-vehicles`}
+            name="vehicles"
+            type="text"
+            inputMode="numeric"
+            required
+            defaultValue={state.values.vehicles}
+            aria-invalid={Boolean(state.errors.vehicles)}
+            aria-describedby={state.errors.vehicles ? `${uid}-vehicles-error` : undefined}
+          />
+          <FieldError id={`${uid}-vehicles-error`} message={state.errors.vehicles} />
         </Field>
 
         <Field>
           <Label htmlFor={`${uid}-message`}>Anything else?</Label>
-          <Textarea id={`${uid}-message`} name="message" rows={3} />
+          <Textarea id={`${uid}-message`} name="message" rows={3} defaultValue={state.values.message} />
         </Field>
 
         <SubmitButton />

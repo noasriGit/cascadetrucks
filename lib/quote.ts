@@ -5,12 +5,15 @@ export interface QuoteFormState {
   status: "idle" | "success" | "error";
   message: string;
   errors: Record<string, string>;
+  /** Submitted answers, returned on error because React resets the form after each action. */
+  values: Record<string, string>;
 }
 
 export const initialQuoteState: QuoteFormState = {
   status: "idle",
   message: "",
   errors: {},
+  values: {},
 };
 
 export const quoteCoverageCategories = [

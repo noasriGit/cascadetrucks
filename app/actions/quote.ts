@@ -29,18 +29,22 @@ export async function submitQuoteRequest(
   const vehicles = asString(formData.get("vehicles"));
   const message = asString(formData.get("message"));
 
+  const values = { name, phone, email, coverage, city, vehicles, message };
+
   const errors: Record<string, string> = {};
   if (!name) errors.name = "Please enter your name.";
   if (!phone) errors.phone = "Please enter a phone number.";
   if (email && !EMAIL_RE.test(email)) errors.email = "Please enter a valid email address.";
   if (!coverage) errors.coverage = "Please select a coverage type.";
+  if (!city) errors.city = "Please enter your city.";
+  if (!vehicles) errors.vehicles = "Please enter the number of vehicles.";
 
   if (Object.keys(errors).length > 0) {
-    return { status: "error", message: "Please fix the highlighted fields.", errors };
+    return { status: "error", message: "Please fix the highlighted fields.", errors, values };
   }
 
   const receivedAt = new Date().toISOString();
-  const lead = { name, phone, email, coverage, city, vehicles, message, receivedAt };
+  const lead = { ...values, receivedAt };
 
   const result = await sendQuoteLeadEmail(lead);
   if (!result.ok) {
@@ -49,6 +53,7 @@ export async function submitQuoteRequest(
       status: "error",
       message: `We couldn't send your request. Please call us at ${site.phoneDisplay}.`,
       errors: {},
+      values,
     };
   }
 
