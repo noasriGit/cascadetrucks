@@ -154,6 +154,10 @@ export interface SiteConfig {
   brandName: string;
   legalName: string;
   parentName: string;
+  /** Official website of the parent agency at this address. */
+  parentUrl: string;
+  /** Other official profiles of the parent agency, used for schema sameAs. */
+  parentProfiles: string[];
   tagline: string;
   description: string;
   url: string;

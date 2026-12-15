@@ -33,7 +33,7 @@ export async function generateMetadata(props: PageProps<"/locations/[city]">): P
     title: `Commercial Truck Insurance in ${location.city}, VA`,
     description: location.metaDescription,
     path: `/locations/${location.slug}`,
-    image: { src: location.image.src, alt: location.image.alt },
+    image: getHeroImage(location.slug),
   });
 }
 

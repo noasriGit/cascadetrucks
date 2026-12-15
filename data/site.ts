@@ -4,6 +4,13 @@ export const site: SiteConfig = {
   brandName: "Cascade Truck Insurance",
   legalName: "Cascade Insurance Group LLC",
   parentName: "Cascade Insurance Group",
+  // cawins.com lists the same name, phone, and 9815 Godwin Drive address as this site.
+  parentUrl: "https://www.cawins.com/",
+  parentProfiles: [
+    "https://www.cascadeig.com/",
+    "https://www.facebook.com/cascadeinsurancegroup",
+    "https://www.linkedin.com/company/cascade-insurance-group",
+  ],
   tagline: "Virginia Commercial Truck & Vehicle Insurance",
   description:
     "Cascade Truck Insurance helps Virginia businesses insure dump trucks, tow trucks, contractor vehicles, and fleets. Fast quotes from Manassas advisors.",

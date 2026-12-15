@@ -1,4 +1,3 @@
-import { reviews } from "@/data/reviews";
 import { services, coverageServices, industryServices } from "@/data/services";
 import { pageLocations } from "@/data/locations";
 import { vehicles } from "@/data/vehicles";
@@ -92,19 +91,17 @@ export function validateSchemas(): SchemaValidationResult {
     });
   }
 
-  if (reviews.length === 0) {
-    if (hasKeyDeep(agency, "aggregateRating")) {
-      issues.push({
-        code: "aggregate-without-reviews",
-        message: "AggregateRating must not be emitted while reviews[] is empty.",
-      });
-    }
-    if (hasKeyDeep(agency, "review")) {
-      issues.push({
-        code: "reviews-without-data",
-        message: "Review entities must not be emitted while reviews[] is empty.",
-      });
-    }
+  if (hasKeyDeep(agency, "aggregateRating") || hasKeyDeep(agency, "review")) {
+    issues.push({
+      code: "self-serving-reviews",
+      message: "InsuranceAgency must not emit review or AggregateRating markup about itself.",
+    });
+  }
+  if (org.url === agency.url) {
+    issues.push({
+      code: "org-agency-conflated",
+      message: "Parent Organization and InsuranceAgency must not share the same url.",
+    });
   }
 
   const sampleService = services[0];

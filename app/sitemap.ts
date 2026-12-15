@@ -4,15 +4,15 @@ import { getStaticSitemapPage } from "@/lib/sitemap/static-pages";
 import { absoluteUrl } from "@/lib/url";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-
   return getIndexableSitemapEntries().map((entry) => {
     const staticConfig = getStaticSitemapPage(entry.path);
     const lastModifiedSource = entry.updated ?? entry.published;
 
     return {
       url: absoluteUrl(entry.path),
-      lastModified: lastModifiedSource ? new Date(lastModifiedSource) : now,
+      // Omit lastmod when there is no real edit date. Google only trusts lastmod
+      // when it is consistently accurate, so build time must not stand in for it.
+      ...(lastModifiedSource ? { lastModified: new Date(lastModifiedSource) } : {}),
       changeFrequency:
         staticConfig?.xmlChangeFrequency ??
         (entry.contentType === "page" ? "yearly" : "monthly"),

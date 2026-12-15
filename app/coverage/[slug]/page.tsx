@@ -37,7 +37,7 @@ export async function generateMetadata(props: PageProps<"/coverage/[slug]">): Pr
     title: `${service.name} in Virginia`,
     description: service.metaDescription,
     path: `/coverage/${service.slug}`,
-    image: { src: service.image.src, alt: service.image.alt },
+    image: getHeroImage(service.slug),
   });
 }
 

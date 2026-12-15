@@ -1,8 +1,7 @@
 import { site } from "@/data/site";
 import { locations } from "@/data/locations";
-import { reviews as allReviews } from "@/data/reviews";
 import { absoluteUrl } from "@/lib/url";
-import type { Author, Faq, Resource, Review, Service, VehicleType } from "@/lib/types";
+import type { Author, Faq, Resource, Service, VehicleType } from "@/lib/types";
 
 export const ORG_ID = absoluteUrl("/#organization");
 export const AGENCY_ID = absoluteUrl("/#agency");
@@ -32,6 +31,10 @@ function openingHoursSpecification(): Json[] {
   ];
 }
 
+/**
+ * The parent agency. Its url and sameAs point at the parent's own properties so the
+ * agency and the Cascade Truck Insurance brand are described as two linked entities.
+ */
 export function organizationSchema(): Json {
   return {
     "@context": "https://schema.org",
@@ -39,8 +42,7 @@ export function organizationSchema(): Json {
     "@id": ORG_ID,
     name: site.parentName,
     legalName: site.legalName,
-    alternateName: site.brandName,
-    url: absoluteUrl("/"),
+    url: site.parentUrl,
     logo: {
       "@type": "ImageObject",
       url: absoluteUrl(site.logo),
@@ -48,7 +50,7 @@ export function organizationSchema(): Json {
     telephone: site.phoneDisplay,
     email: site.email,
     address: postalAddress(),
-    sameAs: site.socials,
+    sameAs: site.parentProfiles,
   };
 }
 
@@ -65,8 +67,15 @@ export function websiteSchema(): Json {
   };
 }
 
-export function insuranceAgencySchema(options: { withReviews?: boolean } = {}): Json {
-  const schema: Json = {
+/**
+ * The Cascade Truck Insurance brand.
+ *
+ * Review and AggregateRating are deliberately omitted. Google's review snippet rules make
+ * a business's own pages ineligible for stars on reviews it controls, and disallow ratings
+ * aggregated from other sites. The reviews stay visible on the page.
+ */
+export function insuranceAgencySchema(): Json {
+  return {
     "@context": "https://schema.org",
     "@type": "InsuranceAgency",
     "@id": AGENCY_ID,
@@ -91,40 +100,7 @@ export function insuranceAgencySchema(options: { withReviews?: boolean } = {}): 
       "@type": "City",
       name: `${l.city}, ${site.address.regionCode}`,
     })),
-    sameAs: site.socials,
   };
-
-  // AggregateRating and Review entities are only emitted when real, attributable
-  // reviews exist. Shipping AggregateRating alone is a Google rich-result policy risk.
-  const includeReviews = allReviews.length > 0 && (options.withReviews ?? true);
-  if (includeReviews) {
-    const ratingSum = allReviews.reduce((sum, review) => sum + review.rating, 0);
-    const ratingValue = Math.round((ratingSum / allReviews.length) * 10) / 10;
-    schema.aggregateRating = {
-      "@type": "AggregateRating",
-      ratingValue,
-      reviewCount: allReviews.length,
-      bestRating: 5,
-      worstRating: 1,
-    };
-    schema.review = reviewSchemaList();
-  }
-
-  return schema;
-}
-
-export function reviewSchemaList(reviewsToUse: Review[] = allReviews): Json[] {
-  return reviewsToUse.map((r) => ({
-    "@type": "Review",
-    author: { "@type": "Person", name: r.author },
-    datePublished: r.date,
-    reviewBody: r.text,
-    reviewRating: {
-      "@type": "Rating",
-      ratingValue: r.rating,
-      bestRating: 5,
-    },
-  }));
 }
 
 export function serviceSchema(service: Service, path: string): Json {

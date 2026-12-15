@@ -37,7 +37,7 @@ export async function generateMetadata(props: PageProps<"/vehicles/[slug]">): Pr
     title: `${vehicle.name} in Virginia`,
     description: vehicle.metaDescription,
     path: `/vehicles/${vehicle.slug}`,
-    image: { src: vehicle.image.src, alt: vehicle.image.alt },
+    image: getHeroImage(vehicle.slug),
   });
 }
 

@@ -3,6 +3,7 @@ import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { site } from "@/data/site";
+import { defaultShareImage } from "@/lib/metadata";
 import { absoluteUrl } from "@/lib/url";
 import { SplashScreen } from "@/components/layout/SplashScreen";
 import { SPLASH_BOOT_SCRIPT } from "@/lib/splash";
@@ -36,8 +37,15 @@ export const metadata: Metadata = {
     siteName: site.brandName,
     locale: "en_US",
     url: absoluteUrl("/"),
+    images: [defaultShareImage],
   },
-  twitter: { card: "summary_large_image" },
+  twitter: { card: "summary_large_image", images: [defaultShareImage.url] },
+  verification: {
+    other: {
+      // Proves site ownership for the ChatGPT business profile. Keep it in place after verification.
+      "business-profile-verification": "0DKAOAebhllF6VQoQHQICC7Qwq1MyXdcV38CwSNRtko",
+    },
+  },
 };
 
 export default function RootLayout({

@@ -1,14 +1,11 @@
 import type { Review } from "@/lib/types";
 
 // Individual reviews must be real, attributable, and used with the customer's
-// permission, since they are surfaced in JSON-LD review schema. Placeholder
-// review text is intentionally NOT shipped: fabricated reviews are a YMYL/E-E-A-T
-// risk and can trigger a structured-data manual action.
+// permission. Placeholder review text is intentionally NOT shipped: fabricated
+// reviews are a YMYL/E-E-A-T risk.
 //
-// AggregateRating and Review JSON-LD are gated on a non-empty reviews array in
-// insuranceAgencySchema(). Until real reviews are present, neither AggregateRating
-// nor review entities are emitted (the on-page Google rating in data/site.ts may
-// still be shown in UI without structured data).
+// These are shown on the page only. They are not emitted as Review or
+// AggregateRating JSON-LD (see insuranceAgencySchema in lib/schema.ts).
 export const reviews: Review[] = [
   {
     id: "review-asif-s-2016",
